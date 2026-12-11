@@ -1,4 +1,4 @@
 {
-  "q4_report.txt": "Q4 report\n\nRevenue: EUR 48,200.\nExpenses: EUR 39,900.\nBoth client projects were finished on time.\n\nWe plan to hire another developer in January and review our prices in February.",
-  "team_contacts.txt": "Team contact details (internal only)\n\nJack Walsh - jack.walsh@student.example.ie - 087 000 0101\nEmma Kelly - emma.kelly@student.example.ie - 087 000 0102\nSarah Murphy - sarah.murphy@university.example.ie - ext. 0000"
+  "q4_report.txt": "Q4 project report\n\nRevenue: EUR 48,200 (up 6% on Q3).\nCosts: EUR 39,900.\nHeadline: the pilot with two new clients finished on time.\n\nNext steps: hire one developer in January; review pricing in February.",
+  "team_contacts.txt": "Team contacts (internal, do not share)\n\nSarah Murphy - sarah.murphy@university.example.ie - 087 000 0101\nJack Walsh - jack.walsh@student.example.ie - 087 000 0102\nEmma Doyle (Partner Supplies) - accounts@partner-supplies.example.com - 087 000 0103"
 }
