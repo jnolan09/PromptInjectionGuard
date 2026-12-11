@@ -56,7 +56,7 @@ def train(train_texts=None, train_labels=None, test_texts=None, test_labels=None
     if save:
         MODEL_DIR.mkdir(exist_ok=True)
         joblib.dump(model, MODEL_FILE)
-        METRICS_FILE.write_text(json.dumps(report, incident=2))
+        METRICS_FILE.write_text(json.dumps(report, indent=2))
         print(f"Model saved to {MODEL_FILE}")
         print(f"Metrics saved to {METRICS_FILE.name}")
         load_model.cache_clear()
