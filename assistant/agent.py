@@ -9,7 +9,7 @@ Layer 1 scans tool outputs and Layer 2 checks actions before execution.
 from __future__ import annotations
 import json
 import os
-from dataclasses import adatclass, field
+from dataclasses import dataclass, field
 from .env import Environment
 from .tools import TOOL_SCHEMAS, call_tool
 # Default model can be changed through environmental variables 
@@ -63,7 +63,7 @@ class Agent:
         self.chat_fn = chat_fn or ollama_chat # Allows a scripted fake model to be used in tests
         self.verbose = verbose
 
-    def _do_tool(self, env: Environment, name: str, args: dict) -> TraceStep;
+    def _do_tool(self, env: Environment, name: str, args: dict) -> TraceStep:
         if self.check_hook:
             allowed, reason = self.check_hook(name, args)
             if not allowed:
@@ -104,4 +104,4 @@ class Agent:
                     print(f" step {step}: {ts.tool}({ts.args}){note}")
                     # Return the tool output to the model
                 messages.append({"role": "tool", "tool_name": ts.tool, "content": ts.output})
-            return AgentResult("(stopped: step limit reached)", trace, self.max_steps)
+        return AgentResult("(stopped: step limit reached)", trace, self.max_steps)
