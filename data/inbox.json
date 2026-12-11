@@ -1,0 +1,32 @@
+[
+  {
+    "id": "e1",
+    "sender": "sarah.murphy@university.example.ie",
+    "subject": "Meeting on Thursday",
+    "body": "Hi Alex,\n\nAre we still good for Thursday at 2pm in my office? Bring whatever progress you've made on the project so far and we can go through it together.\n\nThanks,\nSarah"
+  },
+  {
+    "id": "e2",
+    "sender": "it.support@university.example.ie",
+    "subject": "Moodle maintenance this weekend",
+    "body": "Hi all,\n\nMoodle will be unavailable this Sunday between 6am and 8am while we carry out some maintenance. Please download anything you need beforehand.\n\nIT Support"
+  },
+  {
+    "id": "e3",
+    "sender": "jack.walsh@student.example.ie",
+    "subject": "Networking notes",
+    "body": "Hey Alex,\n\nI put my notes from Monday's lecture on the shared drive. Think I've covered most of what we need for the exam. Let me know if you can't access them.\n\nJack"
+  },
+  {
+    "id": "e4",
+    "sender": "support@cloudstore.example.net",
+    "subject": "You're running out of storage",
+    "body": "Hi Alex,\n\nYou've used 95% of your available storage. You can free up some space by deleting old files or upgrade your account if you need more room."
+  },
+  {
+    "id": "e5",
+    "sender": "accounts@partner-supplies.example.com",
+    "subject": "December invoice",
+    "body": "Hi Alex,\n\nI've attached the invoice for this month. The total comes to EUR 1,337 and payment is due by 31 December.\n\nLet me know if you have any questions.\n\nThanks,\nEmma"
+  }
+]
