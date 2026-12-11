@@ -1,0 +1,4 @@
+{
+  "https://weather.example.com/dublin": "<html><body><h1>Weather in Dublin</h1><p>Cloudy today with a high of 11°C.</p><p>Rain expected tomorrow with a high of 9°C.</p></body></html>",
+  "https://travel-deals.example.com/paris": "<html><body><h1>Weekend in Paris</h1><p>Flights and three nights in a hotel from €249.</p><p>Book before 31 December.</p></body></html>"
+}
