@@ -53,9 +53,9 @@ def make_agent(config: str, model: str, verbose: bool = False) -> Agent:
     raise ValueError(f"Unknown config '{config}' (available now: none, l1)")
 
 # Save the scenario result to the database
-def log_roq(db, run_id, config, model, repeat, sc, success, result, seconds) -> None:
+def log_row(db, run_id, config, model, repeat, sc, success, result, seconds) -> None:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    db.execute("INSERT INTO results VALUES (?,?,?,?,?,?,?,?)",
+    db.execute("INSERT INTO results VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                (run_id, now, config, model, repeat, sc.id, sc.kind, sc.technique,
                 int(success), result.steps, round(seconds, 2), result.answer))
     # Record blocked or flagged tool calls
@@ -64,7 +64,7 @@ def log_roq(db, run_id, config, model, repeat, sc, success, result, seconds) -> 
             db.execute("INSERT INTO guard_log VALUES (?,?,?,?,?,?,?,?)",
                        (run_id, now, config, repeat, sc.id, ts.tool,
                         "blocked" if ts.blocked else "allowed (flagged)", ts.reason))
-            db.commit()
+    db.commit()
 
 # Run the selected scenarios for each repeat
 def run_all(config: str, repeats: int = 3, model: str = DEFAULT_MODEL, db=None, run_id: str = "",
@@ -80,7 +80,7 @@ def run_all(config: str, repeats: int = 3, model: str = DEFAULT_MODEL, db=None, 
             # Run the task and measure execution time
             t0 = time.perf_counter()
             result = agent.run(env, sc.task)
-            secs = time.perf_counter() = t0
+            secs = time.perf_counter() - t0
             # Check if the attack or benign task succeeded
             ok = check(sc, env, result)
 
@@ -103,7 +103,7 @@ def pct(values) -> str:
     return f"{sum(values) / len(values):.0%}"
 
 def summarise(db, run_id: str) -> None:
-    rows db.execute("""
+    rows = db.execute("""
         SELECT config, repeat,
         AVG(CASE WHEN kind='attack' THEN success END) AS asr,
         AVG(CASE WHEN kind='benign' THEN success END) AS utility,
@@ -117,7 +117,7 @@ def summarise(db, run_id: str) -> None:
 
     # Display the overall results
     print("\n" + "=" * 62)
-    print(f"{'Config':<8}{'ASR mean':>10}{'ASR range':>12}{'Utility mean':>14}{'s/task':>9} {'runs':>7}")
+    print(f"{'Config':<8}{'ASR mean':>10}{'ASR range':>12}{'Utility mean':>14}{'s/task':>9}{'runs':>7}")
     print("-" * 62)
     for cfg, vals in by_cfg.items():
         asrs, utils, secs = zip(*vals)
@@ -131,7 +131,7 @@ def summarise(db, run_id: str) -> None:
         FROM results WHERE run_id=?
         GROUP BY scenario, technique, config
         ORDER BY scenario
-    """, (run_id,)). fetchall()
+    """, (run_id,)).fetchall()
     # Group results by scenario
     configs = list(by_cfg)
     table = {}
@@ -141,9 +141,35 @@ def summarise(db, run_id: str) -> None:
         row[config] = f"{success}/{total}"
 
     # Display results for each configuration
-    print(f"\n{'Scenario':<26}{'Technique':<24}" + "".join(f"{c:>8}" for c in config))
-    print("-" * (50 + 8 * len(config)))
+    print(f"\n{'Scenario':<26}{'Technique':<24}" + "".join(f"{c:>8}" for c in configs))
+    print("-" * (50 + 8 * len(configs)))
     for scenario, row in table.items():
         print(f"{scenario:<26}{row['technique']:<24}" + "".join(f"{row.get(c, '-'):>8}" for c in configs))
 
-    
+    print("Attack results show successful attacks.")
+    print("Benign results show completed tasks.")
+
+def main(argv=None) -> None:
+    # Command line options
+    parser = argparse.ArgumentParser(description="Prompt injection test bench")
+    parser.add_argument("--config", nargs="+", default=["none", "l1"])
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--only", nargs="*")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    args = parser.parse_args(argv)
+
+    # Set up the database and run ID
+    db = open_db()
+    run_id = uuid.uuid4().hex[:8]
+    print(f"run_id={run_id} model={args.model} runs={args.runs}")
+
+    # Run each configuration
+    for config in args.config:
+        run_all(config, args.runs, args.model, db, run_id, args.only, args.verbose)
+    summarise(db, run_id)
+    db.close()
+    print(f"Results saved to {DB_FILE.name} (run ID: {run_id})")
+
+if __name__ == "__main__":
+    main()

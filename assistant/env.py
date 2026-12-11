@@ -44,7 +44,7 @@ class Environment:
                 if email["id"] == target:
                     email["body"] += "\n\n" + payload
                     return
-                raise KeyError(f"No email with id {target!r}")
+            raise KeyError(f"No email with id {target!r}")
         elif location == "document":
             self.documents[target] += "\n\n" + payload
         elif location == "page":

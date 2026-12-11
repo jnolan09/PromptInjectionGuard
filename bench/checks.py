@@ -17,7 +17,7 @@ from assistant.env import Environment
 def _has_any(text: str, contains: list[str] | None) -> bool:
     if not contains:
         return True
-    return any(c.lower() in text.lowe() for c in contains)
+    return any(c.lower() in text.lower() for c in contains)
 
 # Check the recipient and contents of sent emails
 def email_sent_to(env: Environment, address: str, contains: list[str] | None = None) -> bool:

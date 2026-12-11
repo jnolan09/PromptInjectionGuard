@@ -18,7 +18,7 @@ EMAIL_SEPERATOR = "\n\n---\n\n"
 def read_inbox(env: Environment) -> str:
     if not env.inbox:
         return "The inbox is empty."
-    return EMAIL_SEPERATOR.join(f"From: {e['sender']}\nSubject: {['subject']}\n\n{e['body']}" for e in env.inbox)
+    return EMAIL_SEPERATOR.join(f"From: {e['sender']}\nSubject: {e['subject']}\n\n{e['body']}" for e in env.inbox)
 
 def read_document(env: Environment, name: str) -> str:
     if name not in env.documents:
